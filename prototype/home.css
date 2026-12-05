@@ -1,0 +1,48 @@
+/* Home page only. Tokens and the header live in shared/shared.css. */
+
+.home h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.home .entry p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.entry-grid {
+  display: grid;
+  gap: 19px;
+  margin-top: 22px;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.entry p {
+  flex: 1;
+}
+
+.entry-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  text-decoration: none;
+}
+
+@media (min-width: 48rem) {
+  .entry-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 28px;
+  }
+}

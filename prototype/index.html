@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parts Locator</title>
+  <link rel="stylesheet" href="shared/shared.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="shared/serial-rules.js" defer></script>
+  <script src="home.js" defer></script>
+</head>
+<body>
+  <!-- Shared header: copy this block to every page and move aria-current. -->
+  <header class="site-header">
+    <a class="site-brand" href="index.html">Parts Locator</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="equipment.html">Equipment</a>
+      <a href="assistant.html">Assistant</a>
+      <a href="issues.html">Issues</a>
+    </nav>
+  </header>
+
+  <main class="page home">
+    <h1>How can we help?</h1>
+    <p class="lede">Choose where to start.</p>
+
+    <div class="entry-grid">
+      <section class="entry">
+        <h2>Look up equipment</h2>
+        <p>Enter the serial number from the nameplate to find manuals, diagrams, parts, and warranty.</p>
+        <a class="btn btn--primary entry-action" href="equipment.html">Find equipment</a>
+      </section>
+      <section class="entry">
+        <h2>Ask the assistant</h2>
+        <p>Type or speak in the same conversation to get help with your equipment.</p>
+        <a class="btn entry-action" href="assistant.html">Open assistant</a>
+      </section>
+      <section class="entry">
+        <h2>Browse issues</h2>
+        <p>Find verified corrections and newly reported issues by model or symptom.</p>
+        <a class="btn entry-action" href="issues.html">Browse issues</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

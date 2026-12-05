@@ -1,0 +1,62 @@
+/* Equipment page only; colors and shared controls use the site tokens. */
+.lookup-layout { display: grid; gap: 20px; align-items: start; }
+.lookup-layout h2 { margin: 0 0 12px; font-size: 19px; }
+.lookup-layout p { color: var(--text-muted); }
+.lookup-card label { display: block; margin-top: 24px; font-weight: 700; }
+.lookup-card .field-hint { margin: 6px 0 12px; font-size: 14px; }
+.lookup-input-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.lookup-input-row input {
+  flex: 1 1 220px;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.lookup-input-row input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.lookup-input-row input[aria-invalid="true"] { border-color: var(--danger); }
+.lookup-input-row .btn:hover, .example-buttons .btn:hover { filter: brightness(0.95); }
+.field-feedback:empty { display: none; }
+.lookup-result { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.result-title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.lookup-result h2 { margin: 0; font-size: 26px; overflow-wrap: anywhere; }
+.equipment-type { margin: 8px 0 12px; }
+.equipment-type:empty { display: none; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.format-details { margin-top: 16px; color: var(--text-muted); font-size: 14px; }
+.format-details summary { cursor: pointer; padding-block: 8px; }
+.format-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.result-badge { display: inline-block; padding: 4px 10px; border-radius: 8px; background: var(--accent-soft); font-weight: 700; }
+.lookup-result[data-state="Unknown"] .result-badge { background: var(--danger-soft); color: var(--danger); }
+.lookup-result dt { margin-top: 12px; color: var(--text-muted); font-size: 14px; }
+.lookup-result dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+#result-serial { font-family: ui-monospace, monospace; }
+.serial-examples { margin-top: 20px; }
+.serial-examples p { margin-bottom: 8px; font-size: 14px; }
+.example-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.example-buttons .btn { font-size: 13px; }
+.resource-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.resource-heading h3 { margin: 0; }
+.sample-label { padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--text-muted); font-size: 12px; }
+.resource-list { margin: 16px 0 20px; border-top: 1px solid var(--border); }
+.resource-list details { border-bottom: 1px solid var(--border); }
+.resource-list summary { padding: 14px 0; cursor: pointer; font-weight: 600; }
+.resource-list summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.resource-content { padding: 0 4px 16px; }
+.resource-content h4 { margin: 16px 0 8px; }
+.resource-content p:last-child { margin-bottom: 0; }
+.resource-count, .document-meta { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+.component-diagram { display: grid; justify-items: center; gap: 8px; padding: 16px 8px; background: var(--bg); border-radius: var(--radius); text-align: center; }
+.component-diagram > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.component-diagram span:not([aria-hidden]) { padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.parts-list { margin: 0; padding: 0; list-style: none; }
+.parts-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 0; }
+.parts-list li + li { border-top: 1px solid var(--border); }
+.parts-list li div { min-width: 0; overflow-wrap: anywhere; }
+.parts-list li div > span { font-size: 13px; color: var(--text-muted); }
+.part-stock { font-size: 13px; color: var(--ok); }
+.warranty-details { margin: 0; }
+.warranty-details dt:first-child { margin-top: 0; }
+.assistant-link { display: inline-flex; align-items: center; text-decoration: none; }

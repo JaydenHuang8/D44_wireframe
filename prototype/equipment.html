@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipment lookup – Parts Locator</title>
+  <link rel="stylesheet" href="shared/shared.css">
+  <link rel="stylesheet" href="equipment.css">
+  <script src="shared/serial-rules.js" defer></script>
+  <script src="equipment.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="index.html">Parts Locator</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="equipment.html" aria-current="page">Equipment</a>
+      <a href="assistant.html">Assistant</a>
+      <a href="issues.html">Issues</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>Look up equipment</h1>
+    <p class="lede">Start with the serial number on the equipment nameplate.</p>
+
+    <div class="lookup-layout">
+      <section class="card lookup-card" aria-labelledby="lookup-heading">
+        <h2 id="lookup-heading">Find your equipment</h2>
+        <p>Enter a serial to explore manuals, parts, and warranty details.</p>
+        <form id="lookup-form" novalidate>
+          <label for="serial-input">Equipment serial number</label>
+          <p class="field-hint" id="serial-hint">Find “Serial” or “S/N” on the unit’s nameplate. Include dashes; spaces and letter case do not matter.</p>
+          <div class="lookup-input-row">
+            <input id="serial-input" name="serial" type="text" placeholder="e.g. C2A5163345" aria-describedby="serial-hint lookup-feedback" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+            <button class="btn btn--primary" type="submit">Find equipment</button>
+            <button class="btn" type="reset">Clear</button>
+          </div>
+        </form>
+        <div class="serial-examples" role="group" aria-labelledby="examples-heading">
+          <p id="examples-heading">Try a sample serial</p>
+          <div class="example-buttons">
+            <button class="btn" type="button" data-serial="2940-537-000001-7734012647">Bosch example</button>
+            <button class="btn" type="button" data-serial="C2A5163345">RLC example</button>
+            <button class="btn" type="button" data-serial="FB026155D">Legacy example</button>
+            <button class="btn" type="button" data-serial="ABC123">Unknown example</button>
+          </div>
+        </div>
+        <p id="lookup-feedback" class="field-feedback" role="status" aria-atomic="true"></p>
+        <section class="lookup-result" id="lookup-result" aria-labelledby="result-heading" hidden>
+          <div class="result-title">
+            <h2 id="result-heading"></h2>
+            <span class="sample-label" id="sample-label">Sample data</span>
+          </div>
+          <p id="equipment-type" class="equipment-type"></p>
+          <span class="result-badge" id="result-badge"></span>
+          <dl>
+            <dt>Normalized serial</dt>
+            <dd id="result-serial"></dd>
+          </dl>
+          <p id="unknown-description" hidden>Check the full serial on the nameplate, including dashes, or ask for help identifying the unit.</p>
+          <details class="format-details" id="format-details">
+            <summary>Serial format details</summary>
+            <p id="result-format"></p>
+            <p id="result-description"></p>
+          </details>
+          <div class="result-actions">
+            <button class="btn" id="try-again" type="button" hidden>Try another serial</button>
+            <a class="btn btn--primary assistant-link" id="assistant-link" href="assistant.html">Ask about this equipment</a>
+          </div>
+          <section id="equipment-resources" aria-labelledby="resources-heading" hidden>
+            <div class="resource-heading">
+              <h3 id="resources-heading">Equipment resources</h3>
+            </div>
+            <div class="resource-list">
+              <details id="manual-section" open>
+                <summary>Installation &amp; service manual</summary>
+                <div class="resource-content">
+                  <p class="document-meta" id="manual-reference"></p>
+                  <h4>Contents</h4>
+                  <ol>
+                    <li>Equipment identification and specifications</li>
+                    <li>Installation and commissioning</li>
+                    <li>Maintenance schedule and service records</li>
+                    <li>Fault codes and replacement parts</li>
+                  </ol>
+                  <h4>Equipment identification</h4>
+                  <p>The nameplate lists the model, serial number, and electrical ratings. Keep these details with the service record when requesting parts or support.</p>
+                </div>
+              </details>
+              <details>
+                <summary>System diagram</summary>
+                <div class="resource-content">
+                  <p>Component overview</p>
+                  <div class="component-diagram" aria-label="Control board connects to the blower assembly and compressor assembly">
+                    <span>Control board</span><span aria-hidden="true">↓</span>
+                    <div><span>Blower assembly</span><span>Compressor assembly</span></div>
+                  </div>
+                </div>
+              </details>
+              <details>
+                <summary>Replacement parts <span class="resource-count">2 items · Blower motor in stock</span></summary>
+                <div class="resource-content">
+                  <ul class="parts-list">
+                    <li><div><strong>Blower motor assembly</strong><br><span id="blower-part"></span></div><span class="part-stock">In stock</span></li>
+                    <li><div><strong>Control board</strong><br><span id="board-part"></span></div><span class="part-stock">Ships in 3–5 days</span></li>
+                  </ul>
+                </div>
+              </details>
+              <details>
+                <summary>Warranty <span class="resource-count" id="warranty-summary"></span></summary>
+                <div class="resource-content">
+                  <dl class="warranty-details">
+                    <dt>Status</dt><dd id="warranty-status"></dd>
+                    <dt>Coverage</dt><dd id="warranty-coverage"></dd>
+                    <dt>Registration</dt><dd id="warranty-registration"></dd>
+                  </dl>
+                </div>
+              </details>
+            </div>
+          </section>
+        </section>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>

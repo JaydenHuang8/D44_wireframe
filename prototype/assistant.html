@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistant – Parts Locator</title>
+  <link rel="stylesheet" href="shared/shared.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script src="shared/serial-rules.js" defer></script>
+</head>
+<body>
+
+  <!-- Built on branch page/assistant. Shared tokens come from shared/shared.css;
+       this page keeps its own full-height app shell instead of the site header. -->
+  <!-- =========================================================
+       APP SHELL
+       Phone: chat fills the screen, sidebar slides in from the left.
+       Desktop (900px+): sidebar is always visible on the left.
+       ========================================================= -->
+  <div class="app">
+
+    <!-- ============ SIDEBAR: chat history ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Chat history">
+
+      <!-- Sidebar header: company name + close button (phone only) -->
+      <div class="sidebar-header">
+        <a class="brand" href="index.html" aria-label="Parts Locator home">Parts Locator</a>
+        <button class="icon-btn close-btn" id="closeSidebar" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <!-- New chat button (not functional in this wireframe) -->
+      <button class="new-chat-btn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        New chat
+      </button>
+
+      <!-- Past conversations list (placeholder items) -->
+      <nav class="history">
+        <p class="history-label">Recent chats</p>
+        <ul>
+          <li><a href="#" class="history-item active">
+            <span class="history-title">Error code on outdoor unit</span>
+            <span class="history-meta">Today</span>
+          </a></li>
+          <li><a href="#" class="history-item">
+            <span class="history-title">Replacement part lookup</span>
+            <span class="history-meta">Yesterday</span>
+          </a></li>
+          <li><a href="#" class="history-item">
+            <span class="history-title">Heat pump install steps</span>
+            <span class="history-meta">Mon</span>
+          </a></li>
+          <li><a href="#" class="history-item">
+            <span class="history-title">Furnace not igniting</span>
+            <span class="history-meta">Last week</span>
+          </a></li>
+          <li><a href="#" class="history-item">
+            <span class="history-title">Wiring diagram question</span>
+            <span class="history-meta">Last week</span>
+          </a></li>
+        </ul>
+      </nav>
+
+      <!-- User / profile area pinned to the bottom (not functional) -->
+      <div class="profile">
+        <div class="avatar" aria-hidden="true">TN</div>
+        <div class="profile-text">
+          <span class="profile-name">Technician Name</span>
+          <span class="profile-role">Field Technician</span>
+        </div>
+        <button class="icon-btn" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Dark backdrop behind the open sidebar (phone only). Tap to close. -->
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- ============ MAIN: chat screen ============ -->
+    <main class="chat">
+
+      <!-- Top bar: menu button (phone only) + assistant name -->
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="openSidebar" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1>Assistant</h1>
+          <p>Error codes, parts, manuals</p>
+        </div>
+        <a class="topbar-home" href="index.html">Home</a>
+      </header>
+
+      <!-- Message area: scrolls. Sample conversation shown below. -->
+      <section class="messages" id="messages" aria-live="polite">
+
+        <!-- Bot welcome message -->
+        <div class="msg bot">
+          <div class="bot-avatar" aria-hidden="true">B</div>
+          <div class="bubble">Hi! Ask me a question or send a photo of the unit.</div>
+        </div>
+
+        <!-- Sample user message with a photo attachment -->
+        <div class="msg user">
+          <div class="bubble"><div class="photo-placeholder">Photo of unit</div>What does this error code mean?</div>
+        </div>
+
+        <!-- Sample bot reply (generic placeholder) -->
+        <div class="msg bot">
+          <div class="bot-avatar" aria-hidden="true">B</div>
+          <div class="bubble">Search response</div>
+        </div>
+      </section>
+
+      <!-- ============ COMPOSER: input area ============ -->
+      <footer class="composer">
+
+        <!-- Photo preview strip: hidden until a photo is picked -->
+        <div class="attach-preview" id="attachPreview" hidden>
+          <img id="previewImg" alt="Selected photo preview">
+          <span class="attach-name" id="attachName"></span>
+          <button class="icon-btn" id="removeAttach" aria-label="Remove photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <form class="input-row" id="chatForm">
+          <!-- Photo / file upload button (opens the hidden file picker) -->
+          <label class="icon-btn attach-btn" for="fileInput" aria-label="Attach photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7L14 5.5a3.3 3.3 0 014.7 4.7l-8.6 8.6a1.7 1.7 0 01-2.4-2.4L15.5 8.6"/></svg>
+          </label>
+          <input type="file" id="fileInput" accept="image/*" hidden>
+
+          <!-- Text box -->
+          <textarea id="msgInput" rows="1" placeholder="Ask a question…" aria-label="Message"></textarea>
+
+          <!-- Send button -->
+          <button class="send-btn" type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <script src="assistant.js"></script>
+</body>
+</html>
