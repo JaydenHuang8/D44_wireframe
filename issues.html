@@ -18,18 +18,158 @@
     </nav>
   </header>
 
-  <main class="page">
-    <h1>Browse issues</h1>
-    <p class="lede">Verified corrections and newly reported issues, by model or symptom.</p>
+  <main class="site-shell">
+    <div class="issue-page">
+      <h1>Known &amp; discovered issues</h1>
+      <p class="lede">Search by model, issue ID, or symptom.</p>
 
-    <!--
-      Built on branch page/issues.
-      Planned: filter by model and symptom, a list of placeholder issue rows,
-      and a verified / newly reported badge on each. Match the Figma frame.
-    -->
-    <div class="stub">
-      This page is not built yet. It is owned by the <code>page/issues</code> branch.
+      <div class="issue-controls" role="search" aria-label="Search and filter issues">
+        <input type="search" id="issue-search" aria-label="Search issues"
+               placeholder="Search issues">
+
+        <div class="filter-bar">
+          <div class="status-filters" id="status-filters" role="group"
+               aria-label="Filter by status">
+            <button class="button" type="button" data-status="all"
+                    aria-pressed="true">All</button>
+            <button class="button" type="button" data-status="verified"
+                    aria-pressed="false">Verified</button>
+            <button class="button" type="button" data-status="review"
+                    aria-pressed="false">Under review</button>
+          </div>
+
+          <button class="button" type="button" id="filter-toggle"
+                  aria-controls="issue-filters" aria-expanded="false">Filters</button>
+        </div>
+
+        <div class="issue-filters" id="issue-filters" hidden>
+          <label for="issue-model">Model
+            <select id="issue-model">
+              <option value="">All models</option>
+              <option>test123</option>
+              <option>test456</option>
+              <option>test789</option>
+            </select>
+          </label>
+
+          <label for="issue-symptom">Symptom
+            <select id="issue-symptom">
+              <option value="">All symptoms</option>
+              <option>test201</option>
+              <option>test202</option>
+              <option>test203</option>
+            </select>
+          </label>
+
+          <button class="button" type="button" id="issue-reset">Clear filters</button>
+        </div>
+      </div>
+
+      <section class="issue-list" aria-label="Issue results">
+        <p class="visually-hidden" id="issue-count" role="status">Showing 3 of 3 test issues</p>
+
+        <article class="issue-item" data-model="test123" data-symptom="test201"
+                 data-status="verified">
+          <p class="issue-status">Verified correction · test001</p>
+          <h2>test101</h2>
+          <p class="issue-model">test123</p>
+          <details>
+            <summary class="button">View issue</summary>
+            <p class="issue-detail">Symptom · test201</p>
+          </details>
+        </article>
+
+        <article class="issue-item" data-model="test456" data-symptom="test202"
+                 data-status="review">
+          <p class="issue-status">Field report · Under review · test002</p>
+          <h2>test102</h2>
+          <p class="issue-model">test456</p>
+          <details>
+            <summary class="button">View report</summary>
+            <p class="issue-detail">Symptom · test202</p>
+          </details>
+        </article>
+
+        <article class="issue-item" data-model="test789" data-symptom="test203"
+                 data-status="verified">
+          <p class="issue-status">Verified correction · test003</p>
+          <h2>test103</h2>
+          <p class="issue-model">test789</p>
+          <details>
+            <summary class="button">View issue</summary>
+            <p class="issue-detail">Symptom · test203</p>
+          </details>
+        </article>
+
+        <p class="issue-item" id="issue-empty" hidden>No matching issues.</p>
+      </section>
     </div>
   </main>
+    <script>
+    const search = document.querySelector('#issue-search');
+    const model = document.querySelector('#issue-model');
+    const symptom = document.querySelector('#issue-symptom');
+    const filters = document.querySelector('#issue-filters');
+    const filterToggle = document.querySelector('#filter-toggle');
+    const statusButtons = [...document.querySelectorAll('#status-filters button')];
+    const count = document.querySelector('#issue-count');
+    const empty = document.querySelector('#issue-empty');
+    const issues = [...document.querySelectorAll('article.issue-item')].map(element => ({
+      element,
+      searchText: element.textContent.toLowerCase()
+    }));
+    let status = 'all';
+
+    function filterIssues() {
+      const query = search.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      for (const { element, searchText } of issues) {
+        const data = element.dataset;
+        const matches = searchText.includes(query)
+          && (!model.value || data.model === model.value)
+          && (!symptom.value || data.symptom === symptom.value)
+          && (status === 'all' || data.status === status);
+
+        element.hidden = !matches;
+        if (matches) visibleCount++;
+      }
+
+      empty.hidden = visibleCount > 0;
+      count.textContent = `Showing ${visibleCount} of ${issues.length} test issues`;
+    }
+
+    function selectStatus(value) {
+      status = value;
+      for (const button of statusButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset.status === status));
+      }
+      filterIssues();
+    }
+
+    search.addEventListener('input', filterIssues);
+    model.addEventListener('change', filterIssues);
+    symptom.addEventListener('change', filterIssues);
+
+    statusButtons.forEach(button => {
+      button.addEventListener('click', () => selectStatus(button.dataset.status));
+    });
+
+    filterToggle.addEventListener('click', () => {
+      filters.hidden = !filters.hidden;
+      filterToggle.setAttribute('aria-expanded', String(!filters.hidden));
+    });
+
+    document.querySelector('#issue-reset').addEventListener('click', () => {
+      search.value = '';
+      model.value = '';
+      symptom.value = '';
+      selectStatus('all');
+      search.focus();
+    });
+
+    filterIssues();
+  </script>
+
 </body>
 </html>
